@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056c7;
+        }
+
+        .result-box {
+            background: #e9f5ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-box p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Loan Calculator</h2>
+
+        <label>Loan Amount ($)</label>
+        <input type="number" id="amount" placeholder="e.g. 5000" />
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="e.g. 5" />
+
+        <label>Term (Years)</label>
+        <input type="number" id="years" placeholder="e.g. 2" />
+
+        <button onclick="calculateLoan()">Calculate</button>
+
+        <div class="result-box" id="results">
+            <p><strong>Monthly Payment:</strong> $<span id="monthly"></span></p>
+            <p><strong>Total Payment:</strong> $<span id="total"></span></p>
+            <p><strong>Total Interest:</strong> $<span id="interest"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function calculateLoan() {
+            const amount = document.getElementById("amount").value;
+            const rate = document.getElementById("rate").value / 100 / 12;
+            const years = document.getElementById("years").value;
+            const months = years * 12;
+
+            if (!amount || !rate || !years) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            const x = Math.pow(1 + rate, months);
+            const monthly = (amount * rate * x) / (x - 1);
+
+            const resultBox = document.getElementById("results");
+            document.getElementById("monthly").innerText = monthly.toFixed(2);
+            document.getElementById("total").innerText = (monthly * months).toFixed(2);
+            document.getElementById("interest").innerText = ((monthly * months) - amount).toFixed(2);
+
+            resultBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>
